@@ -14,7 +14,7 @@
 // Uso:
 //   node herramientas/publicar.mjs [--notas "texto de la release"]
 //   node herramientas/publicar.mjs --estado         solo lista las versiones subidas a AMO
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,8 +106,9 @@ async function firmarXpi() {
   if (v && v.channel !== 'unlisted') throw new Error(`AMO: la ${VERSION} ya está en el canal ${v.channel}; sube el número de versión`);
   if (v?.file.status === 'disabled') throw new Error(`AMO: la ${VERSION} está desactivada (${v.edit_url ?? ''}); sube el número de versión`);
   if (!v) {
-    execFileSync('npx', ['--yes', 'web-ext@8', 'build', '--source-dir', '.', '--artifacts-dir', ARTEFACTOS,
-      '--filename', path.basename(ZIP), '--overwrite-dest'], { cwd: RAIZ, stdio: 'inherit', shell: process.platform === 'win32' });
+    // web-ext lee web-ext-config.mjs (lo que no entra en el paquete) de la carpeta desde la que se lanza.
+    execSync(`npx --yes web-ext@8 build --source-dir . --artifacts-dir "${ARTEFACTOS}" --filename "${path.basename(ZIP)}" --overwrite-dest`,
+      { cwd: RAIZ, stdio: 'inherit' });
     v = await subirAmo(c);
   }
   // En el canal sin publicar la firma es automática: tarda de segundos a unos minutos.

@@ -1,7 +1,13 @@
 {
   "addons": {
     "prime-video-hd@jorc0": {
-      "updates": []
+      "updates": [
+        {
+          "version": "0.1.0",
+          "update_link": "https://github.com/Jorc0/prime-video-hd/releases/download/v0.1.0/prime-video-hd-0.1.0.xpi",
+          "update_hash": "sha256:132dedd9b856e7884d2a6f76d8df72918c29c74ab7c49a0bc169ab3719c09295"
+        }
+      ]
     }
   }
 }

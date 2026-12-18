@@ -1,0 +1,22 @@
+{
+  "manifest_version": 2,
+  "name": "Prime Video en HD",
+  "version": "0.1.0",
+  "description": "Prime Video en 1080p en Zen: el reproductor ve un Edge con PlayReady en vez de un Firefox con Widevine (que Prime deja en SD).",
+  "homepage_url": "https://github.com/Jorc0/prime-video-hd",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "prime-video-hd@jorc0",
+      "strict_min_version": "140.0",
+      "update_url": "https://jorc0.github.io/prime-video-hd/updates.json",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.primevideo.com/*", "https://www.amazon.es/gp/video/*"],
+      "js": ["src/pagina.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

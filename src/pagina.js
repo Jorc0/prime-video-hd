@@ -13,6 +13,10 @@
 // Los cambios se hacen desde el mundo aislado con wrappedJSObject/exportFunction (API de Firefox),
 // que toca los objetos de la página al momento, antes que cualquier script suyo.
 (() => {
+  // PlayReady solo existe en Windows. En Linux o macOS, ocultar Widevine deja a Prime sin ningún DRM
+  // y no reproduce nada: ahí la extensión no toca la página.
+  if (!navigator.platform.startsWith("Win")) return;
+
   const EDGE =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0";
   const pagina = window.wrappedJSObject;
